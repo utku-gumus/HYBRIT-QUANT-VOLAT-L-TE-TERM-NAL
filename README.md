@@ -1,11 +1,18 @@
 # ⚡ Hybrid Quant Volatility Terminal
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://<your-app-name>.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?style=flat-square&logo=pytorch)
-![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20UI-ff4b4b?style=flat-square&logo=streamlit)
 ![Econometrics](https://img.shields.io/badge/Econometrics-EGARCH%20%7C%20DM--HAC-10b981?style=flat-square)
 
 An interactive quantitative finance terminal that benchmarks classical parametric econometrics (**EGARCH(1,1)**) against a multi-feature **PyTorch GRU + Temporal Attention** architecture for conditional volatility forecasting and probabilistic risk modeling.
+
+---
+
+## 🌐 Live Demo
+
+> 🚀 **Launch Interactive Terminal:** [https://<your-app-name>.streamlit.app](https://<your-app-name>.streamlit.app)  
+> *(Supports real-time ticker analysis, custom macro indicators, walk-forward validation, and live probability cones directly in the browser.)*
 
 ---
 
@@ -38,15 +45,22 @@ Forecasting asset returns directly is notoriously noisy, whereas **conditional v
 ## 📐 Mathematical & Econometric Framework
 
 * **Asymmetric Benchmark — EGARCH(1,1):**
+
   $$\ln(\sigma_t^2) = \omega + \alpha \left(\vert{}z_{t-1}\vert{} - \mathbb{E}\vert{}z_{t-1}\vert{}\right) + \gamma z_{t-1} + \beta \ln(\sigma_{t-1}^2)$$
+
   Captures volatility clustering and the leverage effect ($\gamma < 0$).
 
 * **Asymmetric Tail-Risk Objective — QLIKE Loss:**
-  $$\mathcal{L}_{\text{QLIKE}}(\sigma^2, \hat{\sigma}^2) = \ln(\hat{\sigma}^2) + \frac{\sigma^2}{\hat{\sigma}^2}$$
+
+  $$\mathcal{L}_{\mathrm{QLIKE}}(\sigma^2, \hat{\sigma}^2) = \ln(\hat{\sigma}^2) + \frac{\sigma^2}{\hat{\sigma}^2}$$
+
   Scale-invariant loss function that heavily penalizes under-predicting volatility during market stress regimes.
 
 * **Statistical Superiority — Diebold-Mariano (HAC):**
-  $$\text{DM} = \frac{\bar{d}}{\sqrt{\widehat{\text{Var}}_{\text{HAC}}(\bar{d})}}, \quad d_t = L_{\text{EGARCH}, t} - L_{\text{GRU}, t}$$
+
+  $$\mathrm{DM} = \frac{\bar{d}}{\sqrt{\widehat{\mathrm{Var}}_{\mathrm{HAC}}(\bar{d})}}, \quad d_t = L_{\mathrm{EGARCH}, t} - L_{\mathrm{GRU}, t}$$
+
+  Evaluates whether the out-of-sample QLIKE loss differential is statistically significant under overlapping forecast horizons.
 
 ---
 
