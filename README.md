@@ -11,7 +11,7 @@ An interactive quantitative finance terminal that benchmarks classical parametri
 
 ## 🌐 Live Demo
 
-> 🚀 **Launch Interactive Terminal:** [https://<your-app-name>.streamlit.app](https://<your-app-name>.streamlit.app)  
+> 🚀 **Launch Interactive Terminal:** [https://<your-app-name>.streamlit.app](https://hybrid-vol-terminal.streamlit.app/)  
 > *(Supports real-time ticker analysis, custom macro indicators, walk-forward validation, and live probability cones directly in the browser.)*
 
 ---
