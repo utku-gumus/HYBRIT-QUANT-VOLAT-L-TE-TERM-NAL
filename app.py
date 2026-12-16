@@ -107,7 +107,7 @@ tab1,tab2,tab3, tab4 = st.tabs([
     "🎯 4. Live Risk & Price Cone",
     ])
 
-with st.spinner(f"{ticker} analiz ediliyor..."):
+with st.spinner(f"{ticker} is being analyzed..."):
     data = quant_engine(ticker, tuple(macro), str(start), seq_len, horizon, epoches)
 
 
